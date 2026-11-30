@@ -10,7 +10,8 @@ from sklearn.metrics import average_precision_score
 HERE = Path(__file__).parent
 parts = pd.read_csv(HERE / "part_scores.csv")
 series = pd.read_csv(HERE / "cap_series.csv")
-meta = json.load(open(HERE / "meta.json"))
+with open(HERE / "meta.json", encoding="utf-8") as fh:
+    meta = json.load(fh)
 window_end = meta["window_end_h"]
 
 st.set_page_config(page_title="Burn-in screening", layout="wide")
@@ -18,7 +19,7 @@ st.title("Latent defect screening on capacitor aging data")
 st.info(
     "Stand-in data: NASA electrolytic capacitor accelerated-aging tests (ES10, ES12, ES14), not factory burn-in. "
     "'Defective' means one of the 2 largest capacitance losses within its stress file (6 of 24 parts). "
-    f"A label-shuffling test gave p = {meta['perm_share']:.2f}, so results are indicative only."
+    f"A 2,000-shuffle label-permutation test gave p = {meta['perm_share']:.3f}, so results are indicative only."
 )
 
 y = parts["defective"].to_numpy()
@@ -80,6 +81,7 @@ ax.set_ylabel("Capacitance at 100 Hz (uF)")
 ax.grid(True)
 ax.legend()
 st.pyplot(fig)
+plt.close(fig)
 
 row = table[(table["file"] == file) & (table["cap"] == cap)].iloc[0]
 st.write(

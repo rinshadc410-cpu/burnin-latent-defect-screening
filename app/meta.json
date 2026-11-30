@@ -1,1 +1,8 @@
-{"window_end_h": 1021.1, "observed_prauc": 0.4658119658119658, "perm_share": 0.105}
+{
+  "window_end_h": 1021.1,
+  "observed_prauc": 0.4658119658119658,
+  "n_shuffles": 2000,
+  "perm_share": 0.156,
+  "shuffle_mean": 0.3209006894001762,
+  "shuffle_p95": 0.6088726551226551
+}

@@ -1,0 +1,2 @@
+observed_pr_auc,shuffle_mean,shuffle_p95,perm_share_ge_observed
+0.4658119658119658,0.3209006894001762,0.6088726551226551,0.156
