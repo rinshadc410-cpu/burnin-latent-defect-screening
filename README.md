@@ -53,11 +53,11 @@ Within each stress file, the 2 capacitors with the largest whole-test capacitanc
 - **Static limits miss every latent defect here:** At both the literal $3\sigma$ threshold (`5.6%` FRR) and the matched `11.1%` FRR operating point, the static end-of-window baseline has a `100.0%` escape rate and `0.228` PR-AUC (below random guessing at `0.250`).
 - **Supervised drift scoring ranks defects higher, but with high uncertainty:** Balanced Logistic Regression achieves `0.466` PR-AUC and reduces escape rate to `66.7%` at `11.1%` FRR (catching `ES12 C7` and `ES14 C4`, which static limits pass), driven primarily by `total_change` (coef `-1.552`, drop-one PR-AUC `0.312`) and `largest_step` (coef `-0.861`, drop-one PR-AUC `0.390`).
 - **Unsupervised Isolation Forest does not beat static limits:** With 5 features and only 23 training samples per fold, Isolation Forest obtains `0.217` PR-AUC and `100.0%` escape rate.
-- **Label-shuffling significance check (200 permutations, 2 defects/file, seed 0):** Shuffled-label LOO Logistic Regression yields mean PR-AUC `0.299`, 95th percentile `0.541`, and `10.5%` (`p = 0.105`) of shuffles $\ge 0.466$.
+- **Label-shuffling significance check (2,000 permutations, 2 defects/file, seed 0, rows sorted by `["file", "cap", "record"]`):** Shuffled-label LOO Logistic Regression yields mean PR-AUC `0.321`, 95th percentile `0.609`, and `15.6%` (`p = 0.156`) of shuffles $\ge 0.466`.
 
 ## Limitations
 
 - **Stand-in accelerated-aging data:** The NASA capacitor electrical-overstress test is a proxy for component burn-in, not real factory burn-in screening.
 - **Proxy relative labels, not real failures:** No ground-truth failure labels exist in the dataset; "defective" means the 2 largest capacitance losers per file, which introduces near-ties at the cutoff (e.g., `ES10 C2` at `-5.110%` vs. `ES10 C4` at `-5.094%`, a `0.016` pp gap).
 - **Very small sample size:** $n = 24$ parts with only $6$ positive examples means a single part changes escape rate by `16.7` percentage points.
-- **Not statistically established:** Because the 200-permutation shuffle test gives $p = 0.105$ (and the observed `0.466` PR-AUC sits below the 95th percentile `0.541`), the apparent advantage of the Logistic Regression drift model is **suggestive, not statistically established**.
+- **Not statistically established:** The 2,000-permutation label-shuffle test (stratified by file, rows sorted canonically, seed 0) gives $p = 0.156$ (observed `0.466` PR-AUC is below the shuffle 95th percentile `0.609`). The apparent advantage of the Logistic Regression drift model is **suggestive, not statistically established**.
